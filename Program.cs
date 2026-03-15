@@ -3,6 +3,7 @@ using myclawcode.Data;
 using myclawcode.Services;
 
 var builder = WebApplication.CreateBuilder(args);
+var appVersion = builder.Configuration["App:Version"] ?? "unknown";
 
 builder.Services.AddControllers();
 builder.Services.AddEndpointsApiExplorer();
@@ -34,7 +35,7 @@ app.MapGet("/", () => Results.Ok(new
 app.MapGet("/health", () => Results.Ok(new
 {
     status = "ok",
-    version = "1.0.0",
+    version = appVersion,
     timestamp = DateTime.UtcNow
 }))
 .WithName("Health")
