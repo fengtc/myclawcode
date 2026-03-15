@@ -6,7 +6,13 @@ namespace myclawcode.Services;
 
 public class OrderService(AppDbContext dbContext) : IOrderService
 {
-    private static readonly HashSet<string> AllowedStatuses = ["Created", "Paid", "Cancelled", "Completed"];
+    private static readonly Dictionary<string, string> AllowedStatuses = new(StringComparer.OrdinalIgnoreCase)
+    {
+        ["Created"] = "Created",
+        ["Paid"] = "Paid",
+        ["Cancelled"] = "Cancelled",
+        ["Completed"] = "Completed"
+    };
 
     public async Task<IEnumerable<Order>> GetAllAsync(string? userId, string? status)
     {
@@ -19,7 +25,13 @@ public class OrderService(AppDbContext dbContext) : IOrderService
 
         if (!string.IsNullOrWhiteSpace(status))
         {
-            query = query.Where(x => x.Status == status);
+            var normalizedStatus = NormalizeStatus(status);
+            if (normalizedStatus is null)
+            {
+                return [];
+            }
+
+            query = query.Where(x => x.Status == normalizedStatus);
         }
 
         return await query.OrderByDescending(x => x.CreatedAt).ToListAsync();
@@ -56,17 +68,18 @@ public class OrderService(AppDbContext dbContext) : IOrderService
             return (false, "Order not found.", null);
         }
 
-        if (!AllowedStatuses.Contains(status))
+        var normalizedStatus = NormalizeStatus(status);
+        if (normalizedStatus is null)
         {
             return (false, "Invalid order status.", null);
         }
 
-        if (!IsValidTransition(order.Status, status))
+        if (!IsValidTransition(order.Status, normalizedStatus))
         {
-            return (false, $"Invalid status transition: {order.Status} -> {status}.", null);
+            return (false, $"Invalid status transition: {order.Status} -> {normalizedStatus}.", null);
         }
 
-        order.Status = status;
+        order.Status = normalizedStatus;
         order.UpdatedAt = DateTime.UtcNow;
         await dbContext.SaveChangesAsync();
         return (true, null, order);
@@ -84,5 +97,13 @@ public class OrderService(AppDbContext dbContext) : IOrderService
             "Completed" => false,
             _ => false
         };
+    }
+
+    private static string? NormalizeStatus(string status)
+    {
+        var trimmed = status.Trim();
+        return AllowedStatuses.TryGetValue(trimmed, out var normalizedStatus)
+            ? normalizedStatus
+            : null;
     }
 }
