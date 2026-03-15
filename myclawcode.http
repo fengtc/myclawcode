@@ -1,6 +1,27 @@
 @myclawcode_HostAddress = http://localhost:5031
 
-GET {{myclawcode_HostAddress}}/weatherforecast/
-Accept: application/json
+### 查询健康状态
+GET {{myclawcode_HostAddress}}/health
 
-###
+### 创建订单
+POST {{myclawcode_HostAddress}}/api/orders
+Content-Type: application/json
+
+{
+  "userId": "U1001",
+  "amount": 199.00
+}
+
+### 查询订单列表
+GET {{myclawcode_HostAddress}}/api/orders?userId=U1001&status=Created
+
+### 查询订单详情
+GET {{myclawcode_HostAddress}}/api/orders/ORD123
+
+### 更新订单状态
+PUT {{myclawcode_HostAddress}}/api/orders/ORD123/status
+Content-Type: application/json
+
+{
+  "status": "Paid"
+}

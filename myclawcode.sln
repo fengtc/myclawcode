@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "myclawcode", "myclawcode.csproj", "{E405308B-37CB-4B01-B759-7ED46BEF3317}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "myclawcode.Tests", "myclawcode.Tests\myclawcode.Tests.csproj", "{854DA6A4-FC19-4F69-AE20-54D8CBAB77F4}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E405308B-37CB-4B01-B759-7ED46BEF3317}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E405308B-37CB-4B01-B759-7ED46BEF3317}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E405308B-37CB-4B01-B759-7ED46BEF3317}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E405308B-37CB-4B01-B759-7ED46BEF3317}.Release|Any CPU.Build.0 = Release|Any CPU
+		{854DA6A4-FC19-4F69-AE20-54D8CBAB77F4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{854DA6A4-FC19-4F69-AE20-54D8CBAB77F4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{854DA6A4-FC19-4F69-AE20-54D8CBAB77F4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{854DA6A4-FC19-4F69-AE20-54D8CBAB77F4}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -1,13 +1,16 @@
 # myclawcode
 
-这是 `myclawcode` 仓库的初始版本，基于 **ASP.NET Core Web API (.NET 8)**。
+这是 `myclawcode` 仓库的 ASP.NET Core Web API 项目，当前已包含基础订单 API 模块。
 
-## 当前内容
+## 当前能力
 
-- ASP.NET Core Web API 项目骨架
 - Swagger
-- 根路由 `GET /`
-- 健康检查接口 `GET /health`
+- `GET /`
+- `GET /health`
+- `GET /api/orders`
+- `GET /api/orders/{id}`
+- `POST /api/orders`
+- `PUT /api/orders/{id}/status`
 
 ## 本地运行
 
@@ -22,9 +25,46 @@ dotnet run
 - Root: `http://localhost:5031/`
 - Health: `http://localhost:5031/health`
 
-## 当前定位
+## 订单 API 示例
 
-这是一个 **正式仓库初始化版本**，目标是为后续功能开发提供可持续的基础工程骨架。
+### 创建订单
+```bash
+curl -X POST http://localhost:5031/api/orders \
+  -H "Content-Type: application/json" \
+  -d '{
+    "userId": "U1001",
+    "amount": 199.00
+  }'
+```
+
+### 查询订单列表
+```bash
+curl "http://localhost:5031/api/orders?userId=U1001&status=Created"
+```
+
+### 更新订单状态
+```bash
+curl -X PUT http://localhost:5031/api/orders/ORD123/status \
+  -H "Content-Type: application/json" \
+  -d '{
+    "status": "Paid"
+  }'
+```
+
+## 当前实现说明
+
+- 使用 SQLite + EF Core 持久化订单数据
+- 支持最小状态流转：
+  - `Created -> Paid / Cancelled`
+  - `Paid -> Completed / Cancelled`
+  - `Cancelled` / `Completed` 为终态
+- 列表接口支持基础查询参数：`userId`、`status`
+
+## 当前限制
+
+- 未接入鉴权
+- 未包含商品明细与复杂状态流转
+- 未引入完整分层架构，仅保留最小可维护结构
 
 ## 推荐后续演进结构
 
@@ -34,10 +74,3 @@ dotnet run
 - `Domain/`
 - `Infrastructure/`
 - `Contracts/`
-
-## 后续建议
-
-- 增加 Controllers / Application / Infrastructure 等分层结构
-- 引入配置管理与环境区分
-- 增加日志、异常处理、中间件
-- 增加具体业务模块（如订单、用户、支付等）
