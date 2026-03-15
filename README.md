@@ -26,6 +26,15 @@ dotnet run
 
 这是一个 **正式仓库初始化版本**，目标是为后续功能开发提供可持续的基础工程骨架。
 
+## 推荐后续演进结构
+
+后续可逐步演进为：
+- `Controllers/`
+- `Application/`
+- `Domain/`
+- `Infrastructure/`
+- `Contracts/`
+
 ## 后续建议
 
 - 增加 Controllers / Application / Infrastructure 等分层结构
