@@ -47,7 +47,7 @@ public class OrderService(AppDbContext dbContext) : IOrderService
         var now = DateTime.UtcNow;
         var order = new Order
         {
-            Id = $"ORD{now:yyyyMMddHHmmssfff}",
+            Id = $"ORD{now:yyyyMMddHHmmssfff}{Guid.NewGuid():N}"[..29],
             UserId = request.UserId,
             Amount = request.Amount,
             Status = "Created",

@@ -28,8 +28,22 @@ public class OrderServiceTests
         });
 
         Assert.NotNull(order);
+        Assert.StartsWith("ORD", order.Id);
         Assert.Equal("Created", order.Status);
         Assert.Single(db.Orders);
+    }
+
+    [Fact]
+    public async Task CreateAsync_ShouldGenerateUniqueIdsForRapidCreates()
+    {
+        await using var db = CreateDbContext();
+        var service = new OrderService(db);
+
+        var first = await service.CreateAsync(new CreateOrderRequest { UserId = "U1", Amount = 10 });
+        var second = await service.CreateAsync(new CreateOrderRequest { UserId = "U2", Amount = 20 });
+
+        Assert.NotEqual(first.Id, second.Id);
+        Assert.Equal(2, db.Orders.Count());
     }
 
     [Fact]
@@ -58,7 +72,6 @@ public class OrderServiceTests
         var service = new OrderService(db);
 
         var a = await service.CreateAsync(new CreateOrderRequest { UserId = "U1", Amount = 10 });
-        await Task.Delay(5);
         var b = await service.CreateAsync(new CreateOrderRequest { UserId = "U2", Amount = 20 });
         await service.UpdateStatusAsync(b.Id, "Paid");
 
