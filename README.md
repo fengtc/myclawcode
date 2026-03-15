@@ -17,10 +17,10 @@ dotnet build
 dotnet run
 ```
 
-默认启动后可访问：
-- Swagger: `http://localhost:5000/swagger`
-- Root: `http://localhost:5000/`
-- Health: `http://localhost:5000/health`
+默认启动后可访问（按当前 launchSettings.json）：
+- Swagger: `http://localhost:5031/swagger`
+- Root: `http://localhost:5031/`
+- Health: `http://localhost:5031/health`
 
 ## 当前定位
 
